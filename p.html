@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinic Website Demo Preview</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #0ea5e9;
+      --soft-bg: #f0fdfa;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--text); line-height: 1.6; background: #fff; }
+    .demo-bar { background: #0f172a; color: #f8fafc; font-size: 13px; text-align: center; padding: 8px 14px; }
+    .demo-bar strong { color: #38bdf8; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .nav { max-width: 1080px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 18px; color: var(--primary-dark); }
+    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px; border: none; cursor: pointer; transition: .15s ease; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { border: 1.5px solid var(--primary); color: var(--primary-dark); background: #fff; }
+    .btn-gold { background: #f59e0b; color: #0f172a; font-weight: 700; }
+    .hero { background: linear-gradient(135deg, var(--soft-bg), #ffffff 65%); padding: 46px 20px 40px; border-bottom: 1px solid var(--border); }
+    .hero-inner { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 28px; align-items: center; }
+    .pill { display: inline-block; background: #fff; border: 1px solid var(--border); color: var(--primary-dark); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 14px; }
+    h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.18; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 16px; margin-bottom: 22px; max-width: 560px; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 24px; box-shadow: 0 12px 30px rgba(15,23,42,.06); }
+    .hero-card h3 { font-size: 17px; margin-bottom: 12px; color: var(--primary-dark); }
+    .info-row { padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #64748b; display: block; }
+    section { max-width: 1080px; margin: 0 auto; padding: 42px 20px; }
+    .sec-title { font-size: 25px; margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .card { border: 1px solid var(--border); border-radius: 14px; padding: 20px; background: #fff; }
+    .card-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--soft-bg); color: var(--primary-dark); font-weight: 800; display: grid; place-items: center; margin-bottom: 12px; }
+    .card h3 { font-size: 16px; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .review-box { background: linear-gradient(135deg, #fffbeb, #f8fafc); border: 1.5px solid #fde68a; border-radius: 18px; padding: 26px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center; }
+    .stars { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+    .star-btn { font-size: 26px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 6px 12px; cursor: pointer; color: #94a3b8; transition: .12s; }
+    .star-btn.active { color: #f59e0b; border-color: #f59e0b; background: #fffbeb; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .chip { background: #fff; border: 1px solid #cbd5e1; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; }
+    .chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .review-input { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; font-family: inherit; font-size: 14px; margin: 8px 0 12px; }
+    .qr-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; text-align: center; }
+    .qr-card h4 { font-size: 14px; margin-bottom: 8px; color: var(--primary-dark); }
+    .qr-card small { display: block; color: #64748b; font-size: 12px; margin-top: 8px; }
+    #qrBox img, #qrBox svg { max-width: 150px; height: auto; margin: 0 auto; display: block; }
+    .cta-band { background: var(--primary-dark); color: #fff; border-radius: 18px; padding: 28px 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .cta-band p { color: #cbd5e1; font-size: 14px; margin-top: 4px; }
+    footer { text-align: center; padding: 22px 20px; border-top: 1px solid var(--border); font-size: 13px; color: #64748b; }
+    @media (max-width: 780px) {
+      .hero-inner, .review-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" id="demoBar"><strong>Website Demo Preview</strong> • Custom Domain &amp; 1-Tap Google Review System Ready</div>
+  <header>
+    <div class="nav">
+      <div class="brand" id="navBrand">Clinic Preview</div>
+      <div class="nav-actions">
+        <a class="btn btn-outline" id="navCall" href="#">Call Clinic</a>
+        <a class="btn btn-gold" id="navReview" href="#review-section">★ Review on Google</a>
+        <a class="btn btn-primary" id="navWa" href="#" target="_blank" rel="noopener">Book on WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="pill" id="ratingPill">Trusted Care</span>
+        <h1 id="heroTitle">Trusted Healthcare</h1>
+        <p id="heroDesc">Clean, patient-first care. Book your consultation directly on WhatsApp or call us for same-day appointments.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" id="heroWa" href="#" target="_blank" rel="noopener">Book Appointment (WhatsApp)</a>
+          <a class="btn btn-outline" id="heroMaps" href="#" target="_blank" rel="noopener">Google Maps Directions</a>
+          <a class="btn btn-gold" id="heroReview" href="#" target="_blank" rel="noopener">★ Leave Google Review</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Clinic Details</h3>
+        <div class="info-row"><span class="info-label">Clinic</span><strong id="infoName">-</strong></div>
+        <div class="info-row"><span class="info-label">Phone / WhatsApp</span><strong id="infoPhone">-</strong></div>
+        <div class="info-row"><span class="info-label">Hours</span><strong>Mon – Sat: 10:00 AM – 8:00 PM</strong></div>
+        <div class="info-row"><span class="info-label">Address</span><span id="infoAddress">-</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="sec-title">Services &amp; Treatments</h2>
+    <p class="sec-sub">Clear, hygienic, and comfortable healthcare designed around every patient.</p>
+    <div class="grid" id="servicesGrid"></div>
+  </section>
+
+  <section id="review-section" style="padding-top: 0;">
+    <div class="review-box">
+      <div>
+        <span class="pill" style="margin-bottom:8px;">★ 10-Second Google Review System</span>
+        <h2 class="sec-title" style="font-size:22px;">Visited Our Clinic? Share Your Experience!</h2>
+        <p style="font-size:14px; color:#475569;">Tap stars below — pick quick highlights and submit straight on Google Maps in 1 tap.</p>
+        <div class="stars" id="starRow">
+          <button class="star-btn" data-v="1" onclick="setStar(1)">★</button>
+          <button class="star-btn" data-v="2" onclick="setStar(2)">★</button>
+          <button class="star-btn" data-v="3" onclick="setStar(3)">★</button>
+          <button class="star-btn" data-v="4" onclick="setStar(4)">★</button>
+          <button class="star-btn active" data-v="5" onclick="setStar(5)">★</button>
+        </div>
+        <div id="positivePanel">
+          <div class="chips" id="chipRow"></div>
+          <textarea class="review-input" id="reviewText" rows="2">Very clean clinic, polite doctor, and painless treatment. Highly recommended!</textarea>
+          <div class="cta-row">
+            <button class="btn btn-gold" onclick="copyAndReview()">Copy Text &amp; Open Google Review Box</button>
+            <a class="btn btn-outline" id="directReviewBtn" href="#" target="_blank" rel="noopener">Open Google Maps Directly</a>
+          </div>
+          <p id="copyNote" style="font-size:12px; color:#047857; margin-top:6px;"></p>
+        </div>
+        <div id="privatePanel" style="display:none;">
+          <textarea class="review-input" id="privateText" rows="2" placeholder="Tell us how we can improve your experience..."></textarea>
+          <button class="btn btn-primary" onclick="sendPrivateFeedback()">Send Private Feedback to Clinic</button>
+        </div>
+      </div>
+      <div class="qr-card">
+        <h4>Reception Desk Review QR</h4>
+        <div id="qrBox"></div>
+        <small>Patients scan this QR at clinic counter to open Google 5★ Review page directly.</small>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 0;">
+    <div class="cta-band">
+      <div>
+        <h2>Book Your Visit Without Waiting</h2>
+        <p id="ctaSub">Message directly on WhatsApp for quick appointment slots.</p>
+      </div>
+      <a class="btn" id="bandWa" style="background:#fff; color:var(--primary-dark);" href="#" target="_blank" rel="noopener">WhatsApp Clinic Now</a>
+    </div>
+  </section>
+
+  <footer id="footerText">© 2026 Clinic Live Preview</footer>
+
+  <script>
+    const THEMES = [
+      {p:"#0f766e", pd:"#115e59", a:"#0ea5e9", bg:"#f0fdfa"},
+      {p:"#1d4ed8", pd:"#1e40af", a:"#06b6d4", bg:"#eff6ff"},
+      {p:"#0369a1", pd:"#075985", a:"#10b981", bg:"#f0f9ff"},
+      {p:"#047857", pd:"#065f46", a:"#14b8a6", bg:"#ecfdf5"},
+      {p:"#4338ca", pd:"#3730a3", a:"#0ea5e9", bg:"#eef2ff"},
+      {p:"#be123c", pd:"#9f1239", a:"#fb7185", bg:"#fff1f2"}
+    ];
+    const SERVICES = {
+      dental: [
+        ["Pain-Free Root Canal (RCT)", "Single-sitting endodontic care with modern precision tools."],
+        ["Dental Implants & Crowns", "Permanent, natural-looking tooth replacement & ceramic caps."],
+        ["Braces & Clear Aligners", "Comfortable teeth alignment for teens and adults."],
+        ["Scaling & Teeth Whitening", "Deep ultrasonic cleaning, stain removal, and brighter smiles."],
+        ["Kids & Family Dentistry", "Gentle checkups, cavity protection, and preventive care."],
+        ["Wisdom Tooth & Oral Care", "Safe surgical extraction and post-care guidance."]
+      ],
+      eye: [
+        ["Comprehensive Eye Checkup", "Computerized vision testing and spectacle power assessment."],
+        ["Cataract & Glaucoma Care", "Modern diagnostic screening and specialist surgical guidance."],
+        ["Pediatric Eye Care", "Gentle vision screening and eye health checkups for children."],
+        ["Dry Eye & Allergy Relief", "Targeted treatment for screen strain, redness, and irritation."],
+        ["Contact Lens Fitting", "Comfortable daily and monthly lens consultation & fitting."],
+        ["Diabetic Retinopathy Check", "Preventive retinal screening for diabetic patients."]
+      ],
+      skin: [
+        ["Acne & Scar Treatment", "Medical dermatology plans for clear, healthy skin."],
+        ["Hair Fall & PRP Therapy", "Root-cause scalp evaluation and hair restoration care."],
+        ["Pigmentation & Glow Care", "Safe clinical peels and brightening dermatology routines."],
+        ["Skin Allergy & Eczema", "Accurate diagnosis and relief for chronic skin conditions."],
+        ["Laser & Aesthetic Care", "Hygienic, doctor-supervised cosmetic procedures."],
+        ["Mole & Wart Removal", "Quick, minimal-downtime clinical skin procedures."]
+      ],
+      physio: [
+        ["Back & Neck Pain Relief", "Targeted manual therapy and posture correction."],
+        ["Joint & Arthritis Rehab", "Knee, shoulder, and mobility recovery exercises."],
+        ["Sports Injury Recovery", "Guided strengthening and ligament rehabilitation."],
+        ["Post-Surgery Physiotherapy", "Safe step-by-step functional recovery plans."],
+        ["Electrotherapy & Dry Needling", "Modern pain-management physiotherapy sessions."],
+        ["Paralysis & Neuro Rehab", "Dedicated movement and balance restoration care."]
+      ],
+      general: [
+        ["OPD Consultation", "Thorough doctor evaluation and personalized treatment plans."],
+        ["Chronic Care & Follow-up", "BP, diabetes, thyroid, and long-term wellness management."],
+        ["Preventive Health Check", "Routine screening and early-detection health guidance."],
+        ["Pediatric & Family Care", "Trusted primary care for children, adults, and seniors."],
+        ["Diagnostic Guidance", "Clear lab test advice and accurate report review."],
+        ["Same-Day Appointments", "Quick slot booking via phone or WhatsApp."]
+      ]
+    };
+    const SPEC_LABELS = {
+      dental: "Dental & Smile Care Clinic",
+      eye: "Eye Care & Vision Clinic",
+      skin: "Skin, Hair & Aesthetic Clinic",
+      physio: "Physiotherapy & Rehab Clinic",
+      general: "Healthcare & Specialist Clinic"
+    };
+    const CHIPS = [
+      "Clean clinic & hygienic setup",
+      "Polite doctor & clear explanation",
+      "Pain-free & comfortable treatment",
+      "Quick appointment without waiting",
+      "Very affordable & trustworthy"
+    ];
+    let currentReviewUrl = "https://www.google.com/maps";
+    let currentWaPhone = "";
+    let currentTitle = "Clinic";
+
+    function setStar(n) {
+      document.querySelectorAll(".star-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.v) <= n));
+      document.getElementById("positivePanel").style.display = n >= 4 ? "block" : "none";
+      document.getElementById("privatePanel").style.display = n < 4 ? "block" : "none";
+    }
+
+    function copyAndReview() {
+      const txt = document.getElementById("reviewText").value.trim();
+      if (txt && navigator.clipboard) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      document.getElementById("copyNote").textContent = "Review text copied! Opening Google Maps Review box...";
+      window.open(currentReviewUrl, "_blank", "noopener");
+    }
+
+    function sendPrivateFeedback() {
+      const txt = document.getElementById("privateText").value.trim() || "Clinic visit feedback";
+      window.open(`https://wa.me/${currentWaPhone}?text=${encodeURIComponent("Private Feedback for " + currentTitle + ": " + txt)}`, "_blank", "noopener");
+    }
+
+    (async function init() {
+      const params = new URLSearchParams(location.search);
+      const slug = params.get("c");
+      const res = await fetch("clinics.json");
+      const db = await res.json();
+      const keys = Object.keys(db);
+      const c = db[slug] || db[keys[0]];
+      const theme = THEMES[(c.th || 0) % THEMES.length];
+      document.documentElement.style.setProperty("--primary", theme.p);
+      document.documentElement.style.setProperty("--primary-dark", theme.pd);
+      document.documentElement.style.setProperty("--accent", theme.a);
+      document.documentElement.style.setProperty("--soft-bg", theme.bg);
+
+      currentTitle = c.t;
+      currentWaPhone = c.p;
+      currentReviewUrl = c.pid
+        ? `https://search.google.com/local/writereview?placeid=${encodeURIComponent(c.pid)}`
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.t + " " + c.a)}`;
+      const mapsUrl = c.pid
+        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.t)}&query_place_id=${encodeURIComponent(c.pid)}`
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.t + " " + c.a)}`;
+      const waUrl = `https://wa.me/${c.p}?text=${encodeURIComponent("Namaste, mujhe " + c.t + " me appointment book karni hai.")}`;
+
+      document.title = `${c.t} | ${SPEC_LABELS[c.k] || SPEC_LABELS.general}`;
+      document.getElementById("demoBar").innerHTML = `<strong>Website Demo Preview</strong> • Prepared for ${c.t} • Custom Domain &amp; 1-Tap Google Review Ready`;
+      document.getElementById("navBrand").textContent = c.t;
+      document.getElementById("navCall").textContent = `Call ${c.pd}`;
+      document.getElementById("navCall").href = `tel:${c.p}`;
+      document.getElementById("navWa").href = waUrl;
+      document.getElementById("heroWa").href = waUrl;
+      document.getElementById("bandWa").href = waUrl;
+      document.getElementById("heroMaps").href = mapsUrl;
+      document.getElementById("heroReview").href = currentReviewUrl;
+      document.getElementById("directReviewBtn").href = currentReviewUrl;
+
+      document.getElementById("ratingPill").textContent = (c.r && c.rc)
+        ? `★ ${c.r} (${c.rc} Google Reviews)`
+        : `Trusted Care • ${c.l}`;
+      document.getElementById("heroTitle").textContent = `Trusted ${SPEC_LABELS[c.k] || "Healthcare"} in ${c.l}`;
+      document.getElementById("heroDesc").textContent = `Clean, patient-first care at ${c.t}. Book your consultation directly on WhatsApp or call us for same-day appointments.`;
+      document.getElementById("infoName").textContent = c.t;
+      document.getElementById("infoPhone").textContent = c.pd;
+      document.getElementById("infoAddress").textContent = c.a;
+      document.getElementById("ctaSub").textContent = `Message directly on WhatsApp or call ${c.pd} for quick appointment slots.`;
+      document.getElementById("footerText").textContent = `© 2026 ${c.t} • ${c.l} • Live Concept Preview`;
+
+      const svcs = SERVICES[c.k] || SERVICES.general;
+      document.getElementById("servicesGrid").innerHTML = svcs.map(([t, d]) =>
+        `<div class="card"><div class="card-icon">+</div><h3>${t}</h3><p>${d}</p></div>`
+      ).join("");
+
+      const selectedChips = new Set();
+      const chipRow = document.getElementById("chipRow");
+      chipRow.innerHTML = CHIPS.map((txt, i) => `<button type="button" class="chip" data-i="${i}">${txt}</button>`).join("");
+      chipRow.addEventListener("click", e => {
+        if (!e.target.classList.contains("chip")) return;
+        const txt = e.target.textContent;
+        if (selectedChips.has(txt)) { selectedChips.delete(txt); e.target.classList.remove("selected"); }
+        else { selectedChips.add(txt); e.target.classList.add("selected"); }
+        if (selectedChips.size) {
+          document.getElementById("reviewText").value = `${Array.from(selectedChips).join(". ")}. Had a great experience at ${c.t}!`;
+        }
+      });
+
+      if (window.qrcode) {
+        const qr = qrcode(0, "M");
+        qr.addData(currentReviewUrl);
+        qr.make();
+        document.getElementById("qrBox").innerHTML = qr.createSvgTag(4, 2);
+      } else {
+        document.getElementById("qrBox").innerHTML = `<a class="btn btn-gold" href="${currentReviewUrl}" target="_blank">Open Review Link</a>`;
+      }
+    })();
+  </script>
+</body>
+</html>
